@@ -1,4 +1,5 @@
 const vehiclesService = require('./vehicles.service');
+const parseId = require('../../utils/parseId');
 const {
   createVehicleSchema,
   updateVehicleSchema,
@@ -22,7 +23,7 @@ async function findAll(req, res, next) {
 
 async function findById(req, res, next) {
   try {
-    const id = Number(req.params.id);
+    const id = parseId(req.params.id, 'vehicle ID');
 
     const vehicle = await vehiclesService.findById(id);
 
@@ -46,7 +47,7 @@ async function create(req, res, next) {
 
 async function update(req, res, next) {
   try {
-    const id = Number(req.params.id);
+    const id = parseId(req.params.id, 'vehicle ID');
     const data = updateVehicleSchema.parse(req.body);
 
     const vehicle = await vehiclesService.update(id, data);
@@ -59,7 +60,7 @@ async function update(req, res, next) {
 
 async function updateStatus(req, res, next) {
   try {
-    const id = Number(req.params.id);
+    const id = parseId(req.params.id, 'vehicle ID');
     const { status } = updateVehicleStatusSchema.parse(req.body);
 
     const vehicle = await vehiclesService.updateStatus(id, status);
@@ -72,7 +73,7 @@ async function updateStatus(req, res, next) {
 
 async function remove(req, res, next) {
   try {
-    const id = Number(req.params.id);
+    const id = parseId(req.params.id, 'vehicle ID');
 
     await vehiclesService.remove(id);
 

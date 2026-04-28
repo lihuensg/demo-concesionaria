@@ -1,4 +1,5 @@
 const salesService = require('./sales.service');
+const parseId = require('../../utils/parseId');
 const { createSaleSchema } = require('./sales.validation');
 
 async function findAll(req, res, next) {
@@ -13,7 +14,7 @@ async function findAll(req, res, next) {
 
 async function findById(req, res, next) {
   try {
-    const id = Number(req.params.id);
+    const id = parseId(req.params.id, 'sale ID');
 
     const sale = await salesService.findById(id);
 

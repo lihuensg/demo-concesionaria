@@ -1,4 +1,5 @@
 const vehicleImagesService = require('./vehicleImages.service');
+const parseId = require('../../utils/parseId');
 const {
   createVehicleImageSchema,
   updateImageOrderSchema,
@@ -6,7 +7,7 @@ const {
 
 async function findAllByVehicle(req, res, next) {
   try {
-    const vehicleId = Number(req.params.vehicleId);
+    const vehicleId = parseId(req.params.vehicleId, 'vehicle ID');
 
     const images = await vehicleImagesService.findAllByVehicle(vehicleId);
 
@@ -18,7 +19,7 @@ async function findAllByVehicle(req, res, next) {
 
 async function create(req, res, next) {
   try {
-    const vehicleId = Number(req.params.vehicleId);
+    const vehicleId = parseId(req.params.vehicleId, 'vehicle ID');
     const data = createVehicleImageSchema.parse(req.body);
 
     const image = await vehicleImagesService.create(vehicleId, data);
@@ -31,7 +32,7 @@ async function create(req, res, next) {
 
 async function setAsMain(req, res, next) {
   try {
-    const imageId = Number(req.params.imageId);
+    const imageId = parseId(req.params.imageId, 'vehicle image ID');
 
     const image = await vehicleImagesService.setAsMain(imageId);
 
@@ -43,7 +44,7 @@ async function setAsMain(req, res, next) {
 
 async function updateOrder(req, res, next) {
   try {
-    const imageId = Number(req.params.imageId);
+    const imageId = parseId(req.params.imageId, 'vehicle image ID');
     const { sortOrder } = updateImageOrderSchema.parse(req.body);
 
     const image = await vehicleImagesService.updateOrder(imageId, sortOrder);
@@ -56,7 +57,7 @@ async function updateOrder(req, res, next) {
 
 async function remove(req, res, next) {
   try {
-    const imageId = Number(req.params.imageId);
+    const imageId = parseId(req.params.imageId, 'vehicle image ID');
 
     const result = await vehicleImagesService.remove(imageId);
 

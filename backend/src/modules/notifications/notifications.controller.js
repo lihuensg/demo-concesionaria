@@ -1,4 +1,5 @@
 const notificationsService = require('./notifications.service');
+const parseId = require('../../utils/parseId');
 
 async function findAll(req, res, next) {
   try {
@@ -22,7 +23,7 @@ async function findLatest(req, res, next) {
 
 async function markAsRead(req, res, next) {
   try {
-    const id = Number(req.params.id);
+    const id = parseId(req.params.id, 'notification ID');
 
     const notification = await notificationsService.markAsRead(id);
 

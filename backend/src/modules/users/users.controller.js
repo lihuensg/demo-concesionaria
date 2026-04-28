@@ -1,4 +1,5 @@
 const usersService = require('./users.service');
+const parseId = require('../../utils/parseId');
 const {
   createUserSchema,
   updateUserSchema,
@@ -17,7 +18,7 @@ async function findAll(req, res, next) {
 
 async function findById(req, res, next) {
   try {
-    const id = Number(req.params.id);
+    const id = parseId(req.params.id, 'user ID');
 
     const user = await usersService.findById(id);
 
@@ -41,7 +42,7 @@ async function create(req, res, next) {
 
 async function update(req, res, next) {
   try {
-    const id = Number(req.params.id);
+    const id = parseId(req.params.id, 'user ID');
     const data = updateUserSchema.parse(req.body);
 
     const user = await usersService.update(id, data);
@@ -54,7 +55,7 @@ async function update(req, res, next) {
 
 async function updateStatus(req, res, next) {
   try {
-    const id = Number(req.params.id);
+    const id = parseId(req.params.id, 'user ID');
     const { isActive } = updateUserStatusSchema.parse(req.body);
 
     const user = await usersService.updateStatus(id, isActive);
@@ -67,7 +68,7 @@ async function updateStatus(req, res, next) {
 
 async function remove(req, res, next) {
   try {
-    const id = Number(req.params.id);
+    const id = parseId(req.params.id, 'user ID');
 
     const result = await usersService.remove(id);
 

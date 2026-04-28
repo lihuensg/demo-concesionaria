@@ -1,4 +1,5 @@
 const leadsService = require('./leads.service');
+const parseId = require('../../utils/parseId');
 const {
   createLeadSchema,
   updateLeadSchema,
@@ -24,7 +25,7 @@ async function findAll(req, res, next) {
 
 async function findById(req, res, next) {
   try {
-    const id = Number(req.params.id);
+    const id = parseId(req.params.id, 'lead ID');
 
     const lead = await leadsService.findById(id);
 
@@ -48,7 +49,7 @@ async function create(req, res, next) {
 
 async function update(req, res, next) {
   try {
-    const id = Number(req.params.id);
+    const id = parseId(req.params.id, 'lead ID');
     const data = updateLeadSchema.parse(req.body);
 
     const lead = await leadsService.update(id, data);
@@ -61,7 +62,7 @@ async function update(req, res, next) {
 
 async function updateStatus(req, res, next) {
   try {
-    const id = Number(req.params.id);
+    const id = parseId(req.params.id, 'lead ID');
     const { status } = updateLeadStatusSchema.parse(req.body);
 
     const lead = await leadsService.updateStatus(id, status);
@@ -74,7 +75,7 @@ async function updateStatus(req, res, next) {
 
 async function remove(req, res, next) {
   try {
-    const id = Number(req.params.id);
+    const id = parseId(req.params.id, 'lead ID');
 
     await leadsService.remove(id);
 
