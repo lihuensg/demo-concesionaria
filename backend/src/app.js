@@ -13,6 +13,7 @@ const dashboardRoutes = require('./modules/dashboard/dashboard.routes');
 const salesRoutes = require('./modules/sales/sales.routes');
 const vehicleImageRoutes = require('./modules/vehicle-images/vehicleImages.routes');
 const userRoutes = require('./modules/users/users.routes');
+const testDriveRoutes = require('./modules/test-drives/testDrives.routes');
 
 const app = express();
 
@@ -46,6 +47,7 @@ app.use('/api/dashboard', dashboardRoutes);
 app.use('/api/sales', salesRoutes);
 app.use('/api', vehicleImageRoutes);
 app.use('/api/users', userRoutes);
+app.use('/api/test-drives', testDriveRoutes);
 
 app.use((req, res) => {
   res.status(404).json({

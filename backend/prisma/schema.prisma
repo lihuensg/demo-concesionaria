@@ -50,6 +50,7 @@ model Vehicle {
   leads         Lead[]
   sales         Sale[]
   notifications Notification[]
+  testDrives    TestDrive[]
 }
 
 model VehicleImage {
@@ -64,6 +65,26 @@ model VehicleImage {
   updatedAt DateTime @updatedAt
 
   vehicle   Vehicle  @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
+}
+
+model TestDrive {
+  id           Int             @id @default(autoincrement())
+
+  customerName String
+  phone        String
+  email        String?
+
+  vehicleId    Int
+  scheduledAt  DateTime
+
+  status       TestDriveStatus @default(PENDING_CONFIRMATION)
+  notes        String?
+
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+  deletedAt    DateTime?
+
+  vehicle      Vehicle         @relation(fields: [vehicleId], references: [id])
 }
 
 model Lead {
@@ -160,6 +181,14 @@ enum VehicleStatus {
   AVAILABLE
   RESERVED
   SOLD
+}
+
+enum TestDriveStatus {
+  PENDING_CONFIRMATION
+  PENDING_VISIT
+  ABSENT
+  CANCELLED
+  COMPLETED
 }
 
 enum LeadStatus {
