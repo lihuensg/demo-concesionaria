@@ -18,10 +18,20 @@ const publicRoutes = require('./modules/public/public.routes');
 
 const app = express();
 
-app.use(cors({
-  origin: env.frontendUrl,
+// Configurar CORS para desarrollo y producción
+const corsOptions = {
   credentials: true,
-}));
+};
+
+if (env.nodeEnv === 'development') {
+  // En desarrollo, aceptar múltiples orígenes
+  corsOptions.origin = env.allowedOrigins;
+} else {
+  // En producción, usar solo el dominio principal
+  corsOptions.origin = env.frontendUrl;
+}
+
+app.use(cors(corsOptions));
 
 app.use(express.json());
 
